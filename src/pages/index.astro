@@ -1,0 +1,178 @@
+---
+import "../styles/style.css";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import Tool  from "../components/Tool.astro";
+import Project  from "../components/Project.astro";
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ethanbautista.dev</title>
+    <link rel="icon" href="/assets/icons/signature.svg"/>
+</head>
+<body>
+    <Navbar />
+
+    <dialog id="progress-bar-modal">
+        <label for="progress-bar">File Progress:</label>
+        <progress id="progress-bar" value="0" max="100"></progress>
+    </dialog>
+
+    <header>
+        <horizontal-container>
+            <div class="hero-text">
+                <p>Hello! I'm Ethan, a</p>
+                <h1>Frontend Developer & UI/UX Designer</h1>
+                <img src="/assets/images/placeholder.png" alt="placeholder image" width="300px"/>
+                <hr>
+                <p>I'm Currently at...</p>
+                <p>UC San Diego Pursuing <br> B.S. Cognitive Science w/ Spec. Design & Interaction</p>
+            </div>
+            <picture>
+                <img src="/assets/images/placeholder.png" alt="placeholder image" width="500px"/>
+            </picture>
+        </horizontal-container>
+    </header>
+
+    <main>
+        <section id="technologies">
+            <h2>My Toolbox</h2>
+            <p class="cosmetic-text">{"const techStach = {}"}</p>
+            <horizontal-container>
+                <button>
+                    <img src="/assets/icons/left.svg" alt="Slide Left">
+                </button>
+                <horizontal-container>
+                    <Tool />
+                    <Tool />
+                    <Tool />
+                    <Tool />
+                    <Tool />
+                    <Tool />
+                </horizontal-container>
+                <button>
+                    <img src="/assets/icons/right.svg" alt="Slide Left Right ">
+                </button>
+            </horizontal-container>
+        </section>
+
+        <section id="recent-projects">
+            <p class="cosmetic-text">&lt;projects&gt;</p>
+            <h2>
+                Here's What I've Been up to Recently...
+            </h2>
+
+            <project-container>
+                 <a href="project-page-template.html">
+                    <horizontal-container>
+                        <img src="/assets/images/landscape-placeholder.png" alt="project 1 thumbnail">
+                        <div>
+                            <h3>Project Name - Role</h3>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc molestie magna quis leo fringilla, id eleifend massa porta. Praesent eu lacinia leo, vitae laoreet urna. Cras sit amet sodales odio, sit amet ornare nunc.</p>
+                            <horizontal-container>
+                                <project-tag data-status="designer">
+                                    <p>Designer</p>
+                                </project-tag>
+                                <project-tag data-status="css">
+                                    <p>CSS</p>
+                                </project-tag>
+                                <project-tag data-status="reactjs">
+                                    <p>ReactJs</p>
+                                </project-tag>
+                                <project-tag data-status="developer">
+                                    <p>Developer</p>
+                                </project-tag>
+                            </horizontal-container>
+                        </div>
+
+                    </horizontal-container>
+                 </a>
+            </project-container>
+
+            <project-container>
+                 <a href="project-page-template.html">
+                    <horizontal-container>
+                        <img src="/assets/images/landscape-placeholder.png" alt="project 2 thumbnail">
+                        <div>
+                            <h3>Project Name - Role</h3>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc molestie magna quis leo fringilla, id eleifend massa porta. Praesent eu lacinia leo, vitae laoreet urna. Cras sit amet sodales odio, sit amet ornare nunc.</p>
+                            <horizontal-container>
+                                <project-tag data-status="designer">
+                                    <p>Designer</p>
+                                </project-tag>
+                                <project-tag data-status="css">
+                                    <p>CSS</p>
+                                </project-tag>
+                                <project-tag data-status="reactjs">
+                                    <p>ReactJs</p>
+                                </project-tag>
+                                <project-tag data-status="developer">
+                                    <p>Developer</p>
+                                </project-tag>
+                            </horizontal-container>
+                        </div>
+
+                    </horizontal-container>
+                 </a>
+            </project-container>
+
+            <project-container>
+                 <a href="project-page-template.html">
+                    <horizontal-container>
+                        <img src="/assets/images/landscape-placeholder.png" alt="project 3 thumbnail">
+                        <div>
+                            <h3>Project Name - Role</h3>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc molestie magna quis leo fringilla, id eleifend massa porta. Praesent eu lacinia leo, vitae laoreet urna. Cras sit amet sodales odio, sit amet ornare nunc.</p>
+                            <horizontal-container>
+                                <project-tag data-status="designer">
+                                    <p>Designer</p>
+                                </project-tag>
+                                <project-tag data-status="css">
+                                    <p>CSS</p>
+                                </project-tag>
+                                <project-tag data-status="reactjs">
+                                    <p>ReactJs</p>
+                                </project-tag>
+                                <project-tag data-status="developer">
+                                    <p>Developer</p>
+                                </project-tag>
+                            </horizontal-container>
+                        </div>
+
+                    </horizontal-container>
+                 </a>
+            </project-container>
+
+
+
+            <a href="projects-page.html">{"{View All Here}"}</a>
+            <p class="cosmetic-text">&lt;/projects&gt;</p>
+        </section>
+
+        <section id="about-me">
+            <p class="cosmetic-text">&lt;aboutMe&gt;</p>
+            <indent>
+                <h2>In my free time I'm a...</h2>
+                    <horizontal-container>
+                        <div>
+                            <h3><strong>Hobby 1</strong>, <em>Hobby 2</em>, and a <span id="hobby-3-text">Hobby 3</span></h3>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc molestie magna quis leo fringilla, id eleifend massa porta. Praesent eu lacinia leo, vitae laoreet urna. Cras sit amet sodales odio, sit amet ornare nunc. Nunc eu eleifend ipsum. Maecenas at cursus enim.Praesent eu lacinia leo, vitae laoreet urna. Cras sit amet sodales odio, sit amet ornare nunc. Nunc eu eleifend ipsum. Maecenas at cursus enim.</p>
+                        </div>
+    
+                        <animated-sliding-carousel>
+                            <img src="/assets/images/placeholder.png" alt="picture of hobby 1" width="300px"/>
+                            <img src="/assets/images/placeholder.png" alt="picture of hobby 2" width="300px"/>
+                            <img src="/assets/images/placeholder.png" alt="picture of hobby 3" width="300px"/>
+                        </animated-sliding-carousel>
+                    </horizontal-container>
+                <p class="cosmetic-text">&lt;/aboutMe&gt;</p>
+            </indent>
+        </section>
+    </main>
+    <Footer />
+</body>
+</html>

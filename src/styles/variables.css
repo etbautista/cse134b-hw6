@@ -1,6 +1,6 @@
 @font-face {
     font-family: "Space-Mono";
-    src: url("/public/assets/fonts/Space_Mono/SpaceMono-Regular.ttf") format("truetype");
+    src: url("/assets/fonts/Space_Mono/SpaceMono-Regular.ttf") format("truetype");
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -8,7 +8,7 @@
 
 @font-face {
     font-family: "Fira-Code";
-    src: url("/public/assets/fonts/Fira_Code/FiraCode-Regular.ttf") format("truetype");
+    src: url("/assets/fonts/Fira_Code/FiraCode-Regular.ttf") format("truetype");
     font-weight: normal;
     font-style: normal;
     font-display: swap;

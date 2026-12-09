@@ -208,6 +208,7 @@ main h1, p {
     display: flex;
     flex-direction: column;
     align-items: center;
+    text-align: center;
 }
 
 #technologies > horizontal-container {
@@ -315,8 +316,17 @@ project-tag p {
     color: var(--light-300);
 }
 
+#about-me {
+    margin: var(--space-l);
+}
+
+#about-me indent {
+    padding: var(--space-l);
+}
+
 #about-me horizontal-container{
     gap: 1rem;
+    
 }
 
 footer {
