@@ -1,4 +1,32 @@
 ---
+import ProjectTag from "./Project-Tag.astro";
+
+interface Props {
+    id: string;
+    contents? :string;
+    image?: string;
+    alt?: string;
+    tags?: string[];
+}
+
+const {
+    id = "",
+    contents = "No Content Provided",
+    image = "/assets/images/landscape-placeholder.png",
+    alt = "No Technology Provided, empty image",
+    tags = [],
+} = Astro.props;
 
 ---
 
+<project-container>
+        <a href={`/projects/${id}`}>
+            <img src={image} alt={`The ${alt} logo`} loading="lazy">
+            <project-contents>
+                <p>{contents}</p>
+                <horizontal-container>
+                    {tags.map((tag) => <ProjectTag name={tag} />)}
+                </horizontal-container>
+            </project-contents>
+        </a>
+</project-container>

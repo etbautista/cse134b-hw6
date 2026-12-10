@@ -1,10 +1,22 @@
 ---
+interface Props {
+    name?: string;
+    image?: string;
+    alt?: string;
+}
 
+const hasName = Boolean(Astro.props.name?.trim());
+
+const {
+    name = "No Name Provided",
+    image = "/assets/icons/icon-placeholder.svg",
+    alt = hasName ? `The ${name} logo` : "No Technology Provided, empty image",
+} = Astro.props;
 ---
 
 <div class="tech-container">
     <hr>
-        <img src="/assets/icons/icon-placeholder.svg" alt="The HTML Logo">
-        <p>HTML</p>
+        <img src={image} alt={alt} height="64" loading="lazy">
+        <p>{name}</p>
     <hr>
 </div>

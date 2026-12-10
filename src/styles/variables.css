@@ -36,10 +36,17 @@
 
     --smalltxt: rgba(229, 222, 210, 0.33);
 
-    --design: #8D3E20;
     --react: #66D2F1;
+    --reactnative: #66D2F1;
     --css: #673B98;
-    --developer: #403D39;
+    --html: #E44D26;
+    --js: #E0C82E;
+    --figma: #A259FF;
+    --typescript: #3178C6;
+    --tailwind: #38BDF8;
+    --firebase: #FF9100;
+
+    --role: #403D39;
 
     /*typography*/
     --font-primary: "Space-Mono", Courier, monospace;

@@ -41,61 +41,6 @@ p {
     margin: 0;
 }
 
-@media (max-width: 1400px){
-    #technologies button {
-        display: none;
-    }
-
-    #technologies horizontal-container horizontal-container{
-        flex-wrap: wrap;
-        justify-content: center;
-        row-gap: 1rem;
-    }
-
-    main two-col-grid {
-        display: flex;
-        flex-direction: column;
-    }
-
-    project-container img {
-        display: none;
-    }
-    
-    header picture img {
-        display: none;
-    }
-
-    header img {
-        width: 50%;
-    }
-
-    #about-me horizontal-container {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    #section-1 horizontal-container{
-        display: contents;
-    }
-
-    footer form horizontal-container:first-of-type {
-        display: contents;
-    }
-
-    #about-page horizontal-container{
-        display: contents;
-    }
-}
-
-@media (min-width: 1400px){
-    .hero-text {
-        width: 50rem;
-    }
-    .hero-text img {
-        display: none;
-    }
-}
-
 .cosmetic-text {
     font-size: var(--step--1);
     color: var(--secondary-500);
@@ -171,10 +116,23 @@ header horizontal-container {
     align-items: center;
     gap: var(--space-s);
 
+    max-width: 100%;
+}
+
+header picture img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
 }
 
 main h1, p {
     width: 100%;
+}
+
+.project-body {
+    width: 100%;
+    text-align: left;
 }
 
 .hero-text {
@@ -232,6 +190,8 @@ main h1, p {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
+    text-align: center;
     gap: var(--space-xs);
     width: var(--space-3xl);
 }
@@ -242,7 +202,7 @@ main h1, p {
 }
 
 .tech-container img {
-    width: var(--space-3xl);
+    height: var(--space-3xl);
 }
 
 #recent-projects {
@@ -274,19 +234,57 @@ project-container p {
 
 project-container {
     box-shadow: 0 4px 4px 0 var(--shadow);
-    padding: var(--space-s);
     border-radius: var(--space-xs);
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    max-width: 60rem;
+}
+
+project-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    object-position: center;
+    filter: brightness(1);
+    transition: filter 0.2s ease;
 }
 
 project-container horizontal-container {
     gap: var(--space-xs);
+    flex-wrap: wrap;
 }
 
-project-container horizontal-container > div {
+project-container project-contents {
+    position: absolute;
+    inset: 0 0 0 0;
     display: flex;
     flex-direction: column;
-    gap: var(--space-s)
+    justify-content: space-between;
+    gap: var(--space-s);
+    padding: var(--space-s);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
 }
+
+project-container project-contents > p {
+    color: var(--light-500);
+    overflow: hidden;
+}
+
+project-container:hover img,
+project-container:focus-within img {
+    filter: brightness(0.3);
+}
+
+project-container:hover project-contents,
+project-container:focus-within project-contents {
+    opacity: 1;
+    visibility: visible;
+}
+
 
 project-tag {
     display: flex;
@@ -296,9 +294,6 @@ project-tag {
     border-radius: 8px;
 }
 
-project-tag[data-status="designer"] {
-    background-color: var(--design);
-}
 
 project-tag[data-status="css"] {
     background-color: var(--css);
@@ -308,8 +303,32 @@ project-tag[data-status="reactjs"] {
     background-color: var(--react);
 }
 
-project-tag[data-status="developer"] {
-    background-color: var(--developer);
+project-tag[data-status="reactnative"] {
+    background-color: var(--react);
+}
+
+project-tag[data-status="tailwind"] {
+    background-color: var(--tailwind);
+}
+
+project-tag[data-status="javascript"] {
+    background-color: var(--js);
+}
+
+project-tag[data-status="typescript"] {
+    background-color: var(--typescript);
+}
+
+project-tag[data-status="figma"] {
+    background-color: var(--figma);
+}
+
+project-tag[data-status="firebase"] {
+    background-color: var(--firebase);
+}
+
+project-tag{ 
+    background-color: var(--role);
 }
 
 project-tag p {
@@ -432,4 +451,116 @@ footer hr {
 footer small {
     font-family: var(--font-secondary);
     color: var(--smalltxt);
+}
+
+#tech-slider {
+    flex: 1;    
+}
+
+.tech-page {
+    view-transition-name: tech-page;
+    justify-content: center;
+}
+
+.tech-page[hidden] {
+    display: none;
+}
+
+::view-transition-group(tech-page) {
+    overflow: clip;
+}
+
+@keyframes out-to-left   { to   { transform: translateX(-100%); } }
+@keyframes out-to-right  { to   { transform: translateX(100%); } }
+@keyframes in-from-right { from { transform: translateX(100%); } }
+@keyframes in-from-left  { from { transform: translateX(-100%); } }
+
+html[data-direction="next"]::view-transition-old(tech-page) { animation: 400ms ease both out-to-left; }
+html[data-direction="next"]::view-transition-new(tech-page) { animation: 400ms ease both in-from-right; }
+html[data-direction="prev"]::view-transition-old(tech-page) { animation: 400ms ease both out-to-right; }
+html[data-direction="prev"]::view-transition-new(tech-page) { animation: 400ms ease both in-from-left; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+
+@media (max-width: 1000px){
+    #technologies button {
+        display: none;
+    }
+
+    #tech-slider {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        row-gap: 1rem;
+    }
+
+    #technologies .tech-page,
+    #technologies .tech-page[hidden] {
+        display: contents;
+    }
+
+    main two-col-grid {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    header picture img {
+        display: none;
+    }
+
+    header img {
+        width: 50%;
+    }
+
+    project-container project-contents {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    project-container project-contents > p {
+        color: var(--dark-300);
+    }
+
+    project-container:hover img,
+    project-container:focus-within img {
+        filter: none;
+    }
+
+    #about-me horizontal-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #section-1 horizontal-container{
+        display: contents;
+    }
+
+    footer form horizontal-container:first-of-type {
+        display: contents;
+    }
+
+    #about-page horizontal-container{
+        display: contents;
+    }
+
+}
+
+@media (min-width: 1000px){
+    .hero-text {
+        width: 50rem;
+    }
+
+    /* Hero image: up to 500px wide, but allowed to shrink with the window */
+    header picture {
+        flex: 0 1 500px;
+        min-width: 0;
+    }
+    .hero-text img {
+        display: none;
+    }
 }

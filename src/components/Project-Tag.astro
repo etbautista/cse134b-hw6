@@ -1,7 +1,13 @@
 ---
+interface Props {
+    name?: string,
+}
 
+const {
+    name = "No Name Provided",
+} = Astro.props;
 ---
 
-<project-tag data-status="developer">
-    <p>Developer</p>
+<project-tag data-status={name.toLowerCase()}>
+    <p>{name}</p>
 </project-tag>

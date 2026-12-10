@@ -4,6 +4,37 @@ import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import Tool  from "../components/Tool.astro";
 import Project  from "../components/Project.astro";
+import { getCollection } from "astro:content";
+const projects = (await getCollection("projects"))
+    .sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+
+const tools = [
+    { name: "HTML", image: "/assets/icons/HTML5.svg" },
+    { name: "CSS", image: "/assets/icons/css-new.svg" },
+    { name: "JavaScript", image: "/assets/icons/javascript.svg" },
+    { name: "Figma", image: "/assets/icons/figma.svg" },
+    { name: "React", image: "/assets/icons/React.svg" },
+    { name: "ReactNative", image: "/assets/icons/React.svg" },
+    { name: "TypeScript", image: "/assets/icons/typescript.svg" },
+    { name: "Next.js", image: "/assets/icons/nextdotjs.svg" },
+    { name: "Tailwind", image: "/assets/icons/Tailwind_CSS.svg" },
+    { name: "Python", image: "/assets/icons/python.svg" },
+    { name: "Java", image: "/assets/icons/java.svg" },
+    { name: "C", image: "/assets/icons/c.svg" },
+    { name: "C++", image: "/assets/icons/c-plusplus.svg" },
+    { name: "Git", image: "/assets/icons/git.svg" },
+    { name: "Firebase", image: "/assets/icons/firebase.svg" },
+];
+
+const TOOLS_PER_PAGE = 5;
+const toolPages = [];
+for (let i = 0; i < tools.length; i += TOOLS_PER_PAGE) {
+    toolPages.push(tools.slice(i, i + TOOLS_PER_PAGE));
+}
+
+
+
 ---
 
 <!DOCTYPE html>
@@ -43,21 +74,23 @@ import Project  from "../components/Project.astro";
             <h2>My Toolbox</h2>
             <p class="cosmetic-text">{"const techStach = {}"}</p>
             <horizontal-container>
-                <button>
-                    <img src="/assets/icons/left.svg" alt="Slide Left">
+                <button id="left-arrow" type="button" hidden>
+                    <img src="/assets/icons/left.svg" alt="Previous tools">
                 </button>
-                <horizontal-container>
-                    <Tool />
-                    <Tool />
-                    <Tool />
-                    <Tool />
-                    <Tool />
-                    <Tool />
-                </horizontal-container>
-                <button>
-                    <img src="/assets/icons/right.svg" alt="Slide Left Right ">
+                <div id="tech-slider">
+                    {toolPages.map((page) => (
+                        <horizontal-container class="tech-page">
+                            {page.map((tool) => <Tool name={tool.name} image={tool.image} />)}
+                        </horizontal-container>
+                    ))}
+                </div>
+                <button id="right-arrow" type="button" hidden>
+                    <img src="/assets/icons/right.svg" alt="Next tools">
                 </button>
             </horizontal-container>
+            <script>
+                import "../scripts/tech-carousel.js";
+            </script>
         </section>
 
         <section id="recent-projects">
@@ -66,88 +99,14 @@ import Project  from "../components/Project.astro";
                 Here's What I've Been up to Recently...
             </h2>
 
-            <project-container>
-                 <a href="project-page-template.html">
-                    <horizontal-container>
-                        <img src="/assets/images/landscape-placeholder.png" alt="project 1 thumbnail">
-                        <div>
-                            <h3>Project Name - Role</h3>
-                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc molestie magna quis leo fringilla, id eleifend massa porta. Praesent eu lacinia leo, vitae laoreet urna. Cras sit amet sodales odio, sit amet ornare nunc.</p>
-                            <horizontal-container>
-                                <project-tag data-status="designer">
-                                    <p>Designer</p>
-                                </project-tag>
-                                <project-tag data-status="css">
-                                    <p>CSS</p>
-                                </project-tag>
-                                <project-tag data-status="reactjs">
-                                    <p>ReactJs</p>
-                                </project-tag>
-                                <project-tag data-status="developer">
-                                    <p>Developer</p>
-                                </project-tag>
-                            </horizontal-container>
-                        </div>
-
-                    </horizontal-container>
-                 </a>
-            </project-container>
-
-            <project-container>
-                 <a href="project-page-template.html">
-                    <horizontal-container>
-                        <img src="/assets/images/landscape-placeholder.png" alt="project 2 thumbnail">
-                        <div>
-                            <h3>Project Name - Role</h3>
-                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc molestie magna quis leo fringilla, id eleifend massa porta. Praesent eu lacinia leo, vitae laoreet urna. Cras sit amet sodales odio, sit amet ornare nunc.</p>
-                            <horizontal-container>
-                                <project-tag data-status="designer">
-                                    <p>Designer</p>
-                                </project-tag>
-                                <project-tag data-status="css">
-                                    <p>CSS</p>
-                                </project-tag>
-                                <project-tag data-status="reactjs">
-                                    <p>ReactJs</p>
-                                </project-tag>
-                                <project-tag data-status="developer">
-                                    <p>Developer</p>
-                                </project-tag>
-                            </horizontal-container>
-                        </div>
-
-                    </horizontal-container>
-                 </a>
-            </project-container>
-
-            <project-container>
-                 <a href="project-page-template.html">
-                    <horizontal-container>
-                        <img src="/assets/images/landscape-placeholder.png" alt="project 3 thumbnail">
-                        <div>
-                            <h3>Project Name - Role</h3>
-                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc molestie magna quis leo fringilla, id eleifend massa porta. Praesent eu lacinia leo, vitae laoreet urna. Cras sit amet sodales odio, sit amet ornare nunc.</p>
-                            <horizontal-container>
-                                <project-tag data-status="designer">
-                                    <p>Designer</p>
-                                </project-tag>
-                                <project-tag data-status="css">
-                                    <p>CSS</p>
-                                </project-tag>
-                                <project-tag data-status="reactjs">
-                                    <p>ReactJs</p>
-                                </project-tag>
-                                <project-tag data-status="developer">
-                                    <p>Developer</p>
-                                </project-tag>
-                            </horizontal-container>
-                        </div>
-
-                    </horizontal-container>
-                 </a>
-            </project-container>
-
-
+            {projects.map((project) => (
+                <Project 
+                    id={project.data.id} 
+                    image={project.data.img}
+                    contents={project.data.summary}
+                    tags={[...project.data.roles, ...project.data.technologies]}
+                />
+            ))}
 
             <a href="projects-page.html">{"{View All Here}"}</a>
             <p class="cosmetic-text">&lt;/projects&gt;</p>
