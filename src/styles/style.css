@@ -74,13 +74,14 @@ horizontal-container {
 }
 
 /* Targets the logo in the navbar */
-nav svg {
+nav > svg{
     width: var(--space-xl);
 }
 
 /* Targets the link container in the navbar */
 nav horizontal-container {
     gap: var(--space-xs);
+    align-items: center;
 }
 
 /* Targets the links in the navbar */
@@ -91,10 +92,26 @@ nav a {
     text-decoration: none;
 }
 
+nav button {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+nav button:hover svg path{
+    fill: var(--tertiary-400)
+}
+
+
 nav a:hover,
 a:focus{
     color: var(--tertiary-400);
 }
+
+nav dropdown {
+    display: none;
+}
+
 
 
 header, main {
@@ -609,11 +626,11 @@ html[data-direction="prev"]::view-transition-new(tech-page) { animation: 400ms e
         width: 50rem;
     }
 
-    /* Hero image: up to 500px wide, but allowed to shrink with the window */
     header picture {
         flex: 0 1 500px;
         min-width: 0;
     }
+
     .hero-text img {
         display: none;
     }
