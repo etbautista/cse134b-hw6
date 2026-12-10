@@ -3,6 +3,9 @@ import "../styles/style.css";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import Project from "../components/Project.astro";
+import { getCollection } from "astro:content";
+const projects = (await getCollection("projects"))
+    .sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
 <!DOCTYPE html>
@@ -18,35 +21,22 @@ import Project from "../components/Project.astro";
     <Navbar />
 
     <main>
-        <p class="cosmetic-text">&lt;projects&gt;</p>
-        <h1>All my Previous Works</h1>
-        <two-col-grid>
-            <a href="project-page-template.html">
-                <img src="/assets/images/placeholder.png" alt="project thumbnail" width="300px"/>
-            </a>
+        <section id="recent-projects">
+            <p class="cosmetic-text">&lt;projects&gt;</p>
+            <h2>
+                Here's What I've Been up to Recently...
+            </h2>
 
-            <a href="project-page-template.html">
-                <img src="/assets/images/placeholder.png" alt="project thumbnail" width="300px"/>
-            </a>
-
-            <a href="project-page-template.html">
-                <img src="/assets/images/placeholder.png" alt="project thumbnail" width="300px"/>
-            </a>
-
-            <a href="project-page-template.html">
-                <img src="/assets/images/placeholder.png" alt="project thumbnail" width="300px"/>
-            </a>
-            
-            <a href="project-page-template.html">
-                <img src="/assets/images/placeholder.png" alt="project thumbnail" width="300px"/>
-            </a> 
-
-            <a href="project-page-template.html">
-                <img src="/assets/images/placeholder.png" alt="project thumbnail" width="300px"/>
-            </a>
-
-        </two-col-grid>
-        <p class="cosmetic-text">&lt;/ projects&gt;</p>
+            {projects.map((project) => (
+                <Project 
+                    id={project.data.id} 
+                    image={project.data.img}
+                    contents={project.data.summary}
+                    tags={[...project.data.roles, ...project.data.technologies]}
+                />
+            ))}
+            <p class="cosmetic-text">&lt;/projects&gt;</p>
+        </section>
     </main>
 
     <Footer />

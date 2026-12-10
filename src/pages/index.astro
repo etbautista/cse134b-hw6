@@ -58,13 +58,13 @@ for (let i = 0; i < tools.length; i += TOOLS_PER_PAGE) {
             <div class="hero-text">
                 <p>Hello! I'm Ethan, a</p>
                 <h1>Frontend Developer & UI/UX Designer</h1>
-                <img src="/assets/images/placeholder.png" alt="placeholder image" width="300px"/>
+                <img src="/assets/images/me.webp" alt="An Image of Ethan with the sun on his face during golden hour" width="300px"/>
                 <hr>
                 <p>I'm Currently at...</p>
                 <p>UC San Diego Pursuing <br> B.S. Cognitive Science w/ Spec. Design & Interaction</p>
             </div>
             <picture>
-                <img src="/assets/images/placeholder.png" alt="placeholder image" width="500px"/>
+                <img src="/assets/images/me.webp" alt="An Image of Ethan with the sun on his face during golden hour" width="500px"/>
             </picture>
         </horizontal-container>
     </header>
@@ -118,14 +118,17 @@ for (let i = 0; i < tools.length; i += TOOLS_PER_PAGE) {
                 <h2>In my free time I'm a...</h2>
                     <horizontal-container>
                         <div>
-                            <h3><strong>Hobby 1</strong>, <em>Hobby 2</em>, and a <span id="hobby-3-text">Hobby 3</span></h3>
-                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc molestie magna quis leo fringilla, id eleifend massa porta. Praesent eu lacinia leo, vitae laoreet urna. Cras sit amet sodales odio, sit amet ornare nunc. Nunc eu eleifend ipsum. Maecenas at cursus enim.Praesent eu lacinia leo, vitae laoreet urna. Cras sit amet sodales odio, sit amet ornare nunc. Nunc eu eleifend ipsum. Maecenas at cursus enim.</p>
+                            <h3>Bedroom Guitarist, Calisthenics Athlete, <br> and a Home Cook</h3>
+                            <p>In my free time I really enjoy playing guitar from a range of different styles, from classical all the way to math rock. I started playing at around 2024 and have been hooked since! Along with this, I stay fit with calisthenics. From basic pullups and pushups to front-lever and planche progressions, I have been training for a couple of years and am still looking for ways to improve! Lastly, I also enjoy meal prepping at home every weekend to keep my nutrition goals on track while also following insanely fun recipies!</p>
                         </div>
     
                         <animated-sliding-carousel>
-                            <img src="/assets/images/placeholder.png" alt="picture of hobby 1" width="300px"/>
-                            <img src="/assets/images/placeholder.png" alt="picture of hobby 2" width="300px"/>
-                            <img src="/assets/images/placeholder.png" alt="picture of hobby 3" width="300px"/>
+                            <carousel-track>
+                                <img src="/assets/images/guitar.webp" alt="Ethan playing guitar" width="300" height="400" loading="lazy"/>
+                                <img src="/assets/images/cooking.webp" alt="Fried rice made by Ethan" width="300" height="400" loading="lazy"/>
+                                <img src="/assets/images/calisthenics.webp" alt="Ethan calisthenics training with a one arm hold" width="300" height="400" loading="lazy"/>
+                                <img src="/assets/images/guitar.webp" alt="Ethan playing guitar" aria-hidden="true" width="300" height="400" loading="lazy" hidden/>
+                            </carousel-track>
                         </animated-sliding-carousel>
                     </horizontal-container>
                 <p class="cosmetic-text">&lt;/aboutMe&gt;</p>

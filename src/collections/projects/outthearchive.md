@@ -10,7 +10,7 @@ technologies:
     - Tailwind
     - Figma
 date: 2025-02
-img: /assets/images/outthearchive.png
+img: /assets/images/outthearchive.webp
 ---
 
 ## Overview

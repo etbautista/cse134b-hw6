@@ -14,7 +14,7 @@ technologies:
     - Firebase
 date: 2025-09
 links: https://sdsc-ucsd.atlassian.net/wiki/spaces/SRSI25/pages/3105555925/SU25+-+The+Scoops
-img: /assets/images/shore.png
+img: /assets/images/shore.webp
 ---
 
 ## Overview

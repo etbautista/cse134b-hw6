@@ -73,13 +73,6 @@ horizontal-container {
     flex-direction: row;
 }
 
-two-col-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5em
-}
-
-
 /* Targets the logo in the navbar */
 nav svg {
     width: var(--space-xl);
@@ -115,7 +108,6 @@ header, main {
 header horizontal-container {
     align-items: center;
     gap: var(--space-s);
-
     max-width: 100%;
 }
 
@@ -336,11 +328,78 @@ project-tag p {
 }
 
 #about-me {
-    margin: var(--space-l);
+    margin: var(--space-l) 0;
+    width: min(100%, var(--header-content-width));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 #about-me indent {
     padding: var(--space-l);
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#about-me indent horizontal-container {
+    align-items: center;
+}
+
+#about-me animated-sliding-carousel {
+    flex: 0 0 auto;
+    display: block;
+    width: 300px;
+    max-width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+#about-me carousel-track {
+    display: flex;
+    animation: hobby-slide 12s ease-in-out infinite;
+}
+
+#about-me carousel-track img {
+    display: block;
+    flex: 0 0 100%;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+#about-me carousel-track img[hidden] {
+    display: block;
+}
+
+#about-me animated-sliding-carousel:hover carousel-track {
+    animation-play-state: paused;
+}
+
+
+@keyframes hobby-slide {
+    0%, 28%         { transform: translateX(0); }
+    33.33%, 61.33%  { transform: translateX(-100%); }
+    66.67%, 94.67%  { transform: translateX(-200%); }
+    100%            { transform: translateX(-300%); }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    #about-me carousel-track {
+        animation: none;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+    }
+
+    #about-me carousel-track img {
+        scroll-snap-align: start;
+    }
+
+    #about-me carousel-track img[hidden] {
+        display: none;
+    }
 }
 
 #about-me horizontal-container{
@@ -501,11 +560,6 @@ html[data-direction="prev"]::view-transition-new(tech-page) { animation: 400ms e
     #technologies .tech-page,
     #technologies .tech-page[hidden] {
         display: contents;
-    }
-
-    main two-col-grid {
-        display: flex;
-        flex-direction: column;
     }
     
     header picture img {

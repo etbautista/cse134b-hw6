@@ -63,6 +63,9 @@
     --step-3: clamp(1.08rem, 0.6006rem + 2.0453vw, 2.4414rem);
     --step-5: clamp(1.5552rem, 0.7596rem + 3.3945vw, 3.8147rem);
 
+    /*header content width*/
+    --header-content-width: 50rem + 500px + var(--space-s);
+    
     /*sizes & space from utopia*/
     --space-xs: clamp(0.5rem, 0.346rem + 0.6573vw, 0.9375rem);
     --space-s: clamp(0.625rem, 0.4049rem + 0.939vw, 1.25rem);

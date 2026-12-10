@@ -11,7 +11,7 @@ technologies:
     - CSS
     - Figma
 date: 2024-10
-img: /assets/images/rendezview.png
+img: /assets/images/rendezview.webp
 ---
 
 ## Overview
