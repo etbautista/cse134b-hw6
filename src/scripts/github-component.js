@@ -1,166 +1,34 @@
-import { load, save } from "./localStorage.js";
+const API_URL = "https://api.github.com/users/etbautista/repos?sort=pushed&direction=desc&per_page=1";
 
-async function getFact() {
-    const url = "https://uselessfacts.jsph.pl/api/v2/facts/random";
+async function recentPush() {
+    let data;
 
     try {
-        const response = await fetch(url);
-        if(!response.ok) {
-            throw new Error(response.status);
-        }
-
-        const res = await response.json();
-
-        if(typeof res?.text !== "string"){
-            throw new Error("Unexpected response format");
-        }
-
-        return res.text;
-
-    } catch (err) {
-        return err;
+        const res = await fetch(API_URL);
+        if(!res.ok) throw new Error(`Failed to Load: ${res.status}`);
+        data = await res.json();
+        if(!Array.isArray(data)) throw new Error("Failed to Load: Recieved Unexpected Type");
+    } catch(err) {
+        data = err.toString();
+        console.warn(err);
+    } finally {
+        return data; 
     }
+
 }
 
-class GitComponent extends HTMLElement {
-    _initalized = false;
-    static observedAttributes = ["vis"];
-    #current = 0;
-    #loaded = false;
-    #fact;
-    #count;
-    #header;
-    #retry;
-    #mainContainer;
-    #controlContainer;
-
+class GitTracker extends HTMLElement {
     connectedCallback() {
-        if (this._initalized) return;
 
-        this._initalized = true;
-
-        this.#fact = document.createElement("p");
-        this.#count = document.createElement("small");
-        this.#header = document.createElement("h3");
-        this.#retry = document.createElement("button");
-        this.#mainContainer = document.createElement("horizontal-container");
-        this.#controlContainer = document.createElement("horizontal-container");
-        
-        this.#load();
-
-        this.id = "fact-box";
-        leftIcon.src = "public/assets/icons/left.svg";
-        leftIcon.alt = "Previous Fact";
-        rightIcon.src = "public/assets/icons/right.svg";
-        rightIcon.alt = "Next Fact";
-        this.#header.textContent = "Did You Know?";
-        this.#retry.textContent = "load new facts";
-        this.#retry.id = "new-facts";
-        
-        this.#controlContainer.append(this.#count, this.#retry);
-        this.append(this.#header, this.#mainContainer, this.#controlContainer);
-
-        this.#fact.role = "status";
-        this.#fact.ariaLive = "polite";  
-        
-        this.#leftButton.addEventListener("click", () => {
-            this.#current = this.#current <= 0 ? MAX_FACTS_FETCHED - 1 : this.#current - 1;
-            this.#renderFact();
-        });
-        
-        this.#rightButton.addEventListener("click", () => {
-            this.#current = this.#current >= MAX_FACTS_FETCHED - 1 ? 0 : this.#current + 1;
-            this.#renderFact();
-        });
-        
-        this.#retry.addEventListener("click", () => {
-            this.#loaded = false;
-            this.#load();
-        })
-    }
-    
-    attributeChangedCallback(name, oldValue, newValue) {
-        if (oldValue === newValue) return;
-        
-        if (name === "vis") {
-            if (newValue) {
-                this.style.display = "flex";
-            } else {    
-                this.style.display = "none";
-            }
-        }
     }
 
-    #renderFact() {
-        this.#fact.textContent = fetchedFacts[this.#current];
-        this.#count.textContent = `${this.#current + 1} of ${MAX_FACTS_FETCHED}`;
+    disconnectedCallback() {
+
     }
 
-    #renderError(msg) {
-        this.#header.textContent = "Error loading facts :(";
-        this.#retry.textContent = "retry";
-        this.#header.className = "error";
-        this.#fact.className = "error";
-        this.#fact.textContent = msg;
-        this.#retry.textContent = "retry";
-        this.#leftButton.hidden = true;
-        this.#rightButton.hidden = true;
-        this.#count.hidden = true;
+    render() {
+        
     }
-
-    #clearError(){
-        this.#header.textContent = "Did You Know?";
-        this.#retry.textContent = "load new facts";
-        this.#header.className = "";
-        this.#fact.className = "";
-        this.#leftButton.hidden = false;
-        this.#rightButton.hidden = false;
-        this.#count.hidden = false;
-    }
-
-    async #load() {
-        this.#retry.disabled = true;
-        this.#fact.textContent = "Loading facts...";
-    
-        try {
-            for(let i = 0; i < MAX_FACTS_FETCHED; i++){
-                let data = await getFact();
-                if(data instanceof Error){
-                    this.#renderError(`Couldn't load facts: data.message.`);
-                    return;
-                } 
-                fetchedFacts[i] = data;
-            }
-            
-            this.#clearError();
-            this.#current = 0;
-            this.#renderFact();
-            this.#loaded = true;
-            
-        } finally {
-            this.#retry.disabled = false;
-        }
-    }
-}  
-
-customElements.define("fact-component", FactComponent);
-
-const component = document.querySelector("fact-component");
-
-if(load(FACTS_VIS_PREFERENCES_KEY, FACTS_VIS_PREFERENCES, "true") === "true"){
-    component.setAttribute("vis", "vis");
-} else {
-    component.setAttribute("vis", "");
 }
 
-const visButton = document.getElementById("facts-toggle");
-visButton.addEventListener("click", () => {
-
-    if (component.getAttribute("vis")){
-        save(FACTS_VIS_PREFERENCES_KEY, "false");
-        component.setAttribute("vis", "");
-    } else {
-        save(FACTS_VIS_PREFERENCES_KEY, "true");
-        component.setAttribute("vis", "vis");
-    }
-})
+customElements.define("git-tracker", GitTracker);

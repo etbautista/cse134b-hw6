@@ -66,6 +66,7 @@ nav {
     justify-content: space-between;
     align-items: center;
     box-shadow: 0 4px 4px 0 var(--shadow);
+    position: relative;
 }
 
 horizontal-container {
@@ -74,8 +75,10 @@ horizontal-container {
 }
 
 /* Targets the logo in the navbar */
-nav > svg{
+nav > a svg {
+    display: block;
     width: var(--space-xl);
+    height: auto;
 }
 
 /* Targets the link container in the navbar */
@@ -92,27 +95,78 @@ nav a {
     text-decoration: none;
 }
 
-nav button {
-    background: none;
-    border: none;
+nav label svg {
+    display: block;
+    
+}
+
+nav label input[type="checkbox"]{
+    appearance: none;
+    position: absolute;
+    width: 100%;
+    height: 100%;
     cursor: pointer;
 }
 
-nav button:hover svg path{
-    fill: var(--tertiary-400)
+nav noscript {
+    position: absolute;
+    top: 0.5rem;
+    right: var(--space-l);
 }
 
+nav noscript p {
+    color: var(--tertiary-400);
+}
+
+nav label input[type="checkbox"]:checked svg {
+    fill: var(--tertiary-400);
+}
+
+nav button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+nav button svg {
+    display: block;
+    width: calc(var(--step-1) * 1.25);
+    height: auto;
+}
+
+nav button:hover svg path{
+    fill: var(--tertiary-400);
+}
+
+nav dropdown {
+    display: none;
+    position: absolute;
+    right: var(--space-l);;
+    top: 100%;
+    padding: 1rem;
+    background-color: var(--primary-500);
+    color: var(--tertiary-400);
+    filter: drop-shadow(4px 4px 4px var(--shadow));
+    border-radius: 0 0 8px 8px;
+}
+
+nav dropdown ul {
+    margin: 0;
+    list-style: none;
+    padding-left: 0;
+}
+
+nav dropdown input[type="checkbox"] {
+    accent-color: var(--secondary-500);
+    background-color: var(--tertiary-4000);
+    border: none;
+}
 
 nav a:hover,
 a:focus{
     color: var(--tertiary-400);
 }
-
-nav dropdown {
-    display: none;
-}
-
-
 
 header, main {
     padding: var(--space-l) var(--space-xl);
@@ -215,7 +269,7 @@ main h1, p {
 }
 
 #recent-projects {
-    margin: var(--space-l);
+    margin: var(--space-l) 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -404,6 +458,8 @@ project-tag p {
 
 
 @media (prefers-reduced-motion: reduce) {
+
+
     #about-me carousel-track {
         animation: none;
         overflow-x: auto;
@@ -563,6 +619,7 @@ html[data-direction="prev"]::view-transition-new(tech-page) { animation: 400ms e
 }
 
 @media (max-width: 1000px){
+
     #technologies button {
         display: none;
     }
@@ -633,5 +690,27 @@ html[data-direction="prev"]::view-transition-new(tech-page) { animation: 400ms e
 
     .hero-text img {
         display: none;
+    }
+}
+
+@media (scripting: none){
+    nav horizontal-container button {
+        display: none;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        row-gap: var(--space-xs);
+    }
+
+    nav noscript {
+        position: static;
+        flex-basis: 100%;
+    }
+
+    nav noscript p {
+        margin: 0;
+        font-size: var(--step--1);
+        text-align: center;
     }
 }

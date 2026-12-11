@@ -24,10 +24,10 @@ function slide(step) {
     })
 }
 
-left.addEventListener("click", () => {
+left.addEventListener("click", function moveLeft() {
     slide(-1);
 });
 
-right.addEventListener("click", () => {
+right.addEventListener("click", function moveRight() {
     slide(1);
 });
