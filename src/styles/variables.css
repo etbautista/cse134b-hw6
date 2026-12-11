@@ -36,6 +36,10 @@
 
     --smalltxt: rgba(229, 222, 210, 0.33);
 
+    --error: #E5484D;
+    --error-white: #FDECEA;
+    --error-text: #FFD0D0;
+
     --react: #66D2F1;
     --reactnative: #66D2F1;
     --css: #673B98;

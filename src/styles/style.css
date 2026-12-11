@@ -492,6 +492,32 @@ footer {
 
 }
 
+footer form 
+input[type="text"]:user-invalid, 
+input[type="email"]:user-invalid, 
+textarea:user-invalid,
+input[type="text"].not-valid,
+input[type="email"].not-valid,
+.not-valid {
+    border-color: var(--error);
+    background-color: var(--error-white);
+}
+
+footer form 
+horizontal-container:has(+ :required) > .err-star {
+    display: block;
+}
+
+footer form 
+horizontal-container:has(+ :user-invalid) > .err-star {
+    color: var(--error);
+}
+
+footer form 
+horizontal-container:has(+ :user-valid) > .err-star {
+    display: none;
+}
+
 /* Targets the h2 in the footer */
 footer h2 {
     color: var(--tertiary-400);
@@ -544,6 +570,30 @@ textarea:focus {
     border-color: var(--secondary-500);
 }
 
+/* Error message + character counter row under each field */
+form field-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-s);
+    min-height: 1.5em; /* reserve the row so errors appearing don't shift the form */
+}
+
+form .field-error {
+    color: var(--error-text);
+    font-family: var(--font-secondary);
+    font-size: var(--step--1);
+}
+
+form .char-count {
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+form .char-count.warn {
+    color: var(--secondary-500);
+}
+
 /* Targets the text submit button */
 form button {
     background-color: var(--secondary-500);
@@ -583,6 +633,44 @@ footer hr {
 footer small {
     font-family: var(--font-secondary);
     color: var(--smalltxt);
+}
+
+git-tracker {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    background-color: var(--primary-500, black);
+    box-shadow: 0 4px 4px 0 var(--shadow);
+    border-radius: 8px;
+    padding: 12px;
+    width: min(30rem, calc(100vw - 5rem));
+    gap: 8px;
+}
+
+git-tracker h4, 
+git-tracker p {
+    margin: 0;
+    color: var(--tertiary-400);
+}
+
+git-tracker a, h3{
+    color: var(--secondary-500);
+}
+
+git-tracker[hidden] {
+    display: none;
+}
+
+git-tracker .git-tracker-error {
+    color: var(--error);
+}
+
+git-tracker button {
+    align-self: flex-start;
+    font-family: var(--font-primary);
+    cursor: pointer;
 }
 
 #tech-slider {
