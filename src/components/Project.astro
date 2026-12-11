@@ -13,7 +13,7 @@ const {
     id = "",
     contents = "No Content Provided",
     image = "/assets/images/landscape-placeholder.png",
-    alt = "No Technology Provided, empty image",
+    alt = "Project preview image",
     tags = [],
 } = Astro.props;
 
@@ -21,7 +21,7 @@ const {
 
 <project-container>
         <a href={`/projects/${id}`}>
-            <img src={image} alt={`The ${alt} logo`} loading="lazy">
+            <img src={image} alt={alt} loading="lazy">
             <project-contents>
                 <p>{contents}</p>
                 <horizontal-container>

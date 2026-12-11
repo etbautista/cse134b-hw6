@@ -18,6 +18,7 @@ const projects = (await getCollection("projects"))
                 <Project 
                     id={project.data.id} 
                     image={project.data.img}
+                    alt={`Preview of ${project.data.title}`}
                     contents={project.data.summary}
                     tags={[...project.data.roles, ...project.data.technologies]}
                 />

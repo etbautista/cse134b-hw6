@@ -69,7 +69,7 @@ for (let i = 0; i < tools.length; i += TOOLS_PER_PAGE) {
                     <img src="/assets/icons/right.svg" alt="Next tools">
                 </button>
             </horizontal-container>
-            <script type="module" src="src/scripts/tech-carousel.js"></script>
+            <script src="../scripts/tech-carousel.js"></script>
         </section>
 
         <section id="recent-projects">
@@ -82,12 +82,13 @@ for (let i = 0; i < tools.length; i += TOOLS_PER_PAGE) {
                 <Project 
                     id={project.data.id} 
                     image={project.data.img}
+                    alt={`Preview of ${project.data.title}`}
                     contents={project.data.summary}
                     tags={[...project.data.roles, ...project.data.technologies]}
                 />
             ))}
 
-            <a href="projects-page.html">{"{View All Here}"}</a>
+            <a href="/projects-page">{"{View All Here}"}</a>
             <p class="cosmetic-text">&lt;/projects&gt;</p>
         </section>
 
