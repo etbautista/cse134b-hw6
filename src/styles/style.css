@@ -193,9 +193,24 @@ main h1, p {
     width: 100%;
 }
 
+.project-tags {
+    align-self: flex-start;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: var(--space-xs);
+}
+
 .project-body {
     width: 100%;
     text-align: left;
+}
+
+.project-body :is(p, ul, ol) + :is(p, ul, ol) {
+    margin-top: 1em;
+}
+
+.project-body * + :is(h2, h3) {
+    margin-top: var(--space-m);
 }
 
 .hero-text {
@@ -478,6 +493,40 @@ project-tag p {
 #about-me horizontal-container{
     gap: 1rem;
     
+}
+
+
+#about-page horizontal-container headertxt {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#about-page horizontal-container  {
+    gap: var(--space-l);
+    align-items: center;
+    
+}
+
+#about-page article {
+    margin-top: 1.5rem;
+}
+
+#about-page headertxt {
+    max-width: 64ch;
+}
+
+#about-page article horizontal-container {
+    justify-content: center;
+}
+
+#about-page article p {
+    max-width: 32ch;
+    line-height: 1.8;
+}
+
+#about-page img {
+    border-radius: 12px;
 }
 
 footer {
@@ -763,6 +812,11 @@ html[data-direction="prev"]::view-transition-new(tech-page) { animation: 400ms e
     #about-page horizontal-container{
         display: contents;
     }
+
+    #about-page article p {
+        max-width: none;
+    }
+
 
 }
 
