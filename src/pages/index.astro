@@ -1,7 +1,5 @@
 ---
-import "../styles/style.css";
-import Navbar from "../components/Navbar.astro";
-import Footer from "../components/Footer.astro";
+import Layout from "../layouts/Layout.astro";
 import Tool  from "../components/Tool.astro";
 import Project  from "../components/Project.astro";
 import { getCollection } from "astro:content";
@@ -34,25 +32,7 @@ for (let i = 0; i < tools.length; i += TOOLS_PER_PAGE) {
 }
 ---
 
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ethanbautista.dev</title>
-    <link rel="icon" href="/assets/icons/signature.svg"/>
-    <script is:inline>
-        try {
-            const theme = JSON.parse(localStorage.getItem("settings"))?.theme;
-            if (theme) document.documentElement.setAttribute("data-theme", theme);
-        } catch(err) {
-            console.err(`Error Loading Local Storage: ${err}`);
-        }
-    </script>
-</head>
-<body>
-    <Navbar />
+<Layout>
     
     <header>
         <horizontal-container>
@@ -136,6 +116,4 @@ for (let i = 0; i < tools.length; i += TOOLS_PER_PAGE) {
     </main>
     <git-tracker hidden></git-tracker>
     <script src="../scripts/github-component"></script>
-    <Footer />
-</body>
-</html>
+</Layout>

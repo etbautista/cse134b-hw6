@@ -1,32 +1,12 @@
 ---
-import "../styles/style.css";
-import Navbar from "../components/Navbar.astro";
-import Footer from "../components/Footer.astro";
+import Layout from "../layouts/Layout.astro";
 import Project from "../components/Project.astro";
 import { getCollection } from "astro:content";
 const projects = (await getCollection("projects"))
     .sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ethanbautista.dev</title>
-    <link rel="icon" href="/assets/icons/signature.svg"/>
-    <script is:inline>
-        try {
-            const theme = JSON.parse(localStorage.getItem("settings"))?.theme;
-            if (theme) document.documentElement.setAttribute("data-theme", theme);
-        } catch(err) {
-            console.err(`Error Loading Local Storage: ${err}`);
-        }
-    </script>
-    
-</head>
-<body>
-    <Navbar />
+<Layout title="Projects">
     <main>
         <section id="recent-projects">
             <p class="cosmetic-text">&lt;projects&gt;</p>
@@ -45,7 +25,4 @@ const projects = (await getCollection("projects"))
             <p class="cosmetic-text">&lt;/projects&gt;</p>
         </section>
     </main>
-
-    <Footer />
-</body>
-</html>
+</Layout>

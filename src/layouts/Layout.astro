@@ -1,0 +1,38 @@
+---
+import "../styles/style.css";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+    title?: string;
+    description?: string;
+}
+
+const { title, description } = Astro.props;
+const pageTitle = title ? `${title} | ethanbautista.dev` : "ethanbautista.dev";
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{pageTitle}</title>
+    {description && <meta name="description" content={description}>}
+    <link rel="icon" href="/assets/icons/signature.svg"/>
+    <!-- Inline in <head> so the saved theme is applied before the page is painted (no light flash) -->
+    <script is:inline>
+        try {
+            const theme = JSON.parse(localStorage.getItem("settings"))?.theme;
+            if (theme) document.documentElement.setAttribute("data-theme", theme);
+        } catch(err) {
+            console.error(`Error Loading Local Storage: ${err}`);
+        }
+    </script>
+</head>
+<body>
+    <Navbar />
+    <slot />
+    <Footer />
+</body>
+</html>

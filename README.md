@@ -1,43 +1,14 @@
-# Astro Starter Kit: Minimal
+# Portfolio Walkthrough
 
-```sh
-npm create astro@latest -- --template minimal
-```
+## Question 1:
+My site is for recruiters and other individuals who are interested in my carear as a Frontend Developer and UI/UX designer. Here these people are able to see all my previous projects, know more about me, and find out what I'm currently working on. 
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+On the Home Page at (https://adorable-lolly-c4d4b8.netlify.app/), users are able to follow the navbar filled with links to my about page, projects page, my resume, and a link to a contact form. 
 
-## 🚀 Project Structure
+In order to see what I'm currently working on, these visitors can see the web component on the home page describing the most recent personal public repository that I have pushed to. This allows them to see what I'm working on by following the link as well as seeing how frequently I put things out. Being on the home page, this component can allow visitors to easily see this without having to look for my github profile. 
 
-Inside of your Astro project, you'll see the following folders and files:
+The shared layout is in src/layout/Layout.astro which allows every page to wrap its content in. The actual page content is defined in each file in src/pages/ where the about page, home page, and project list page are. We also have the individual project content in the src/collections/projects/ where the document src/pages/projects/\[id\].astro generates all their content as a page. The component is defined in src/scripts/github-component.js where it is placed in the home page src/pages/index.astro. 
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+The generator at build time turns my layouts, pages, and Markdown project files into HTML. When the visitor visits the homepage, as soon as github-component.js is loaded it checks the local storage if the user had previously set it to be visible, the component is then added to the dom where it fetches the data from my most recent repo and displays it if it is successful or displays an error and a retry button on failure. 
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Question 2: 
