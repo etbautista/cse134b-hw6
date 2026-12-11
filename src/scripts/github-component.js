@@ -119,7 +119,8 @@ customElements.define("git-tracker", GitTracker);
 
 const el = document.querySelector("git-tracker");
 const toggle = document.getElementById("widget-toggle");
-const showWidget = loadSettings().widget_pref === "true";
+// On by default: only hidden if the visitor has explicitly turned it off
+const showWidget = loadSettings().widget_pref !== "false";
 
 if (el) el.hidden = !showWidget;
 if (toggle) {

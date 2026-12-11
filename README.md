@@ -1,11 +1,11 @@
 ## Commands
 
-Run all commands from insude the `ssg-exercise/` folder and ensure that the node version v22.23.4 or up:
+Run all commands from inside the `ssg-exercise/` folder and ensure that the node version v22.23.4 or up:
 ```sh
 node -v
 cd ssg-exercise
 npm install
-npm run dev
+npm run build
 ```
 
 After this open the link in the terminal
