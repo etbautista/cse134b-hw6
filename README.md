@@ -40,3 +40,29 @@ The shared layout is in `src/layout/Layout.astro` which allows every page to wra
 The generator at build time turns my layouts, pages, and Markdown project files into HTML in dist/. In the browser, as soon as github-component.js is loaded it checks the local storage if the user had previously set it to be visible, the component is then added to the dom where it fetches the data from my most recent repo and displays it if it is successful or displays an error and a retry button on failure. 
 
 ## Question 2: 
+On the homepage where the component is found, it first displays "Loading latest activity..." followed by the most recent repo that I had pushed to and its details. As soon as the component is added to the dom it sets renders with a state of loading thus allowing for the component to render with the loading text. Following this, it tries to fetch the most recent github repo that I have pushed to and when it succeeds it renders with a state of success where all the information is rendered. 
+
+When the request is blocked the component shows the error and provides a retry button while the rest of the page stayed usable. When catching an error during fetching, the state error is passed along with the error message and the button that appears calls the fetch again when clicked. thus When the request is unblocked and I retry, the content loads like in the success state
+
+When JavaScript is disabled, the navbar displays "JavaScript is off or is unsupported; theme switching and Github tracker widget are unavailable."
+
+## Question 3A:
+Consider `/projects/index/shore/`, HTML is generated at build time when `npm run build` is run. getStaticPaths() in src/pages/projects/\[id\].astro creates a route for each markdown file in `src/collections/projects` and Astro renders shore.md through the template and Layout.astro in the `src/astro/`. Because the page is prebuilt a visitor can read the whole page before any JavaScript runs.
+
+## Question 4B:
+A teammate would be able to add a project by copying a template file, filling in the fields, and rebuilding. In the case that they forget some field, the build should stop and tell them what fields are wrong adn from which file. 
+
+For the maintainer, adding some entry becomes a simple step by step process where they copy the template, fill in the required fields, and build. Visitors get an indirect change as a benefit as certain fields become required and thus content can't be empty.
+
+My code already does this in content.config.ts where fields in each md file are defined. If I add a template file for people to copy, they should be able to do this. A tradeoff however is that the validation means that a mistake can prevent the page from being built. 
+
+## Question 5:
+After sending function that fetches my most recent repo, ChatGPT provided the following response:
+
+![first snippet](/readmeimgs/first.png)
+![second snippet](/readmeimgs/second.png)
+![third snippet](/readmeimgs/third.png)
+
+Chat recomended that I move the error handling into a new function to be reused in the case that other functions need similar error handling . In github-component.js the many different error states that are possible gives valid reason for it to come to that suggestion. 
+
+I would adopt this suggestion given that I may want to utilize other API that could utilize the same error handling. It also isn't a significant change that would completely affect the component. In the case that I do end up making this change I would test it first by making sure that the API that I use it with use the same error handling. 

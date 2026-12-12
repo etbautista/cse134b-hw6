@@ -14,7 +14,7 @@ async function recentPush(signal) {
     if (res.status === 403 || res.status === 429) {
         throw new Error("GitHub's rate limit was reached. Please Try again later.");
     }
-    
+
     if (!res.ok) throw new Error(`Failed to load (HTTP ${res.status}).`);
 
     let data;
@@ -118,8 +118,7 @@ class GitTracker extends HTMLElement {
 customElements.define("git-tracker", GitTracker);
 
 const el = document.querySelector("git-tracker");
-const toggle = document.getElementById("widget-toggle");
-// On by default: only hidden if the visitor has explicitly turned it off
+const toggle = document.getElementById("widget-toggle");off
 const showWidget = loadSettings().widget_pref !== "false";
 
 if (el) el.hidden = !showWidget;
